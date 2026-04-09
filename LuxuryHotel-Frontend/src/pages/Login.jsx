@@ -11,6 +11,8 @@ function Login() {
 
   const { login } = useContext(AuthContext);
 
+  
+
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -22,6 +24,8 @@ function Login() {
 
       // Save token
       login(response.data.token);
+      localStorage.setItem("userId", response.data.userId);
+      localStorage.setItem("fullName", response.data.fullName);
 
       alert("Login Successful ✅");
       navigate("/dashboard");
